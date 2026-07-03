@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.git.codex-temp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.*
+tempCodeRunnerFile.js

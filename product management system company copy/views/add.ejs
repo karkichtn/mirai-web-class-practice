@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Product</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #050505; color: white;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; font-family: 'Poppins', sans-serif;
+      padding: 40px 20px;
+    }
+
+    .box {
+      width: 100%; max-width: 460px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 16px; padding: 40px 36px;
+      position: relative; overflow: hidden;
+    }
+    .box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), transparent);
+    }
+    .box::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.15), transparent);
+    }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 32px; }
+    .icon-ring {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.2);
+      color: #d4af37; font-size: 22px; margin-bottom: 16px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .icon-ring:hover { transform: scale(1.08); box-shadow: 0 0 24px rgba(212,175,55,0.25); }
+    h1 {
+      font-size: 1.5rem; font-weight: 900; letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #b8952a 0%, #d4af37 45%, #f5e27a 65%, #c9a227 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 6px;
+    }
+    .sub { font-size: 0.65rem; letter-spacing: 0.28em; color: rgba(212,175,55,0.35); text-transform: uppercase; font-weight: 300; }
+    .divider { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 20px 0 28px; }
+    .d-line { height: 1px; width: 40px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.35)); }
+    .d-line.r { transform: scaleX(-1); }
+    .d-dot { width: 4px; height: 4px; background: #d4af37; transform: rotate(45deg); opacity: 0.6; }
+
+    /* Fields */
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block; font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(212,175,55,0.5); margin-bottom: 7px;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap i {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: rgba(212,175,55,0.35); font-size: 15px; pointer-events: none;
+    }
+    .field input {
+      width: 100%; padding: 12px 14px 12px 40px;
+      background: rgba(212,175,55,0.04);
+      border: 1px solid rgba(212,175,55,0.18);
+      border-radius: 6px; color: rgba(255,255,255,0.82);
+      font-family: 'Poppins', sans-serif; font-size: 0.82rem;
+      outline: none; transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+    .field input:focus {
+      border-color: rgba(212,175,55,0.65);
+      background: rgba(212,175,55,0.07);
+      box-shadow: 0 0 16px rgba(212,175,55,0.1);
+    }
+    .field input::placeholder { color: rgba(212,175,55,0.22); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* Submit */
+    button[type="submit"] {
+      width: 100%; margin-top: 24px; padding: 14px;
+      border: none; border-radius: 6px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      background: linear-gradient(135deg, #b8952a, #d4af37 50%, #c9a227);
+      color: #050505; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: opacity 0.25s, box-shadow 0.3s;
+    }
+    button[type="submit"]::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      transition: left 0.5s ease;
+    }
+    button[type="submit"]:hover { opacity: 0.9; box-shadow: 0 0 28px rgba(212,175,55,0.4); }
+    button[type="submit"]:hover::after { left: 140%; }
+
+    /* Back button */
+    .actions { text-align: center; margin-top: 20px; }
+    .home-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      text-decoration: none; font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #d4af37; padding: 10px 22px;
+      border: 1px solid rgba(212,175,55,0.3); border-radius: 4px;
+      background: rgba(212,175,55,0.04); position: relative; overflow: hidden;
+      transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .home-btn::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+    .home-btn:hover { color: #f5e27a; border-color: rgba(212,175,55,0.7); box-shadow: 0 0 16px rgba(212,175,55,0.15); }
+    .home-btn:hover::after { left: 140%; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="header">
+      <div class="icon-ring"><i class="ti ti-sparkles"></i></div>
+      <h1>ADD PRODUCT</h1>
+      <div class="sub">Register a new item to the vault</div>
+      <div class="divider">
+        <div class="d-line"></div><div class="d-dot"></div><div class="d-line r"></div>
+      </div>
+    </div>
+
+    <form action="/createproduct" method="POST">
+
+      <div class="field">
+        <label>Product Name</label>
+        <div class="input-wrap">
+          <i class="ti ti-tag"></i>
+          <input type="text" name="productName" placeholder="e.g. Royal Obsidian Watch">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <div class="input-wrap">
+          <i class="ti ti-layout-grid"></i>
+          <input type="text" name="category" placeholder="e.g. Accessories">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Company</label>
+        <div class="input-wrap">
+          <i class="ti ti-building"></i>
+          <input type="text" name="company" placeholder="e.g. AuraCraft Co.">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Price (₹)</label>
+          <div class="input-wrap">
+            <i class="ti ti-currency-rupee"></i>
+            <input type="number" name="price" placeholder="0">
+          </div>
+        </div>
+        <div class="field">
+          <label>Stock</label>
+          <div class="input-wrap">
+            <i class="ti ti-stack"></i>
+            <input type="number" name="stock" placeholder="0">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit">
+        <i class="ti ti-plus"></i> Add to Vault
+      </button>
+
+    </form>
+
+    <div class="actions">
+      <a href="/products" class="home-btn">
+        <i class="ti ti-arrow-left"></i> Back to Products
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Product</title>
+
+    <style>
+
+        body{
+            background:#050505;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            font-family:Poppins,sans-serif;
+        }
+
+        .box{
+            width:450px;
+            padding:30px;
+            border-radius:20px;
+            background:rgba(255,255,255,.05);
+        }
+
+        h1{
+            text-align:center;
+            color:#d4af37;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#d4af37;
+            border:none;
+        }
+        .actions{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .home-btn{
+            text-decoration:none;
+            color:#d4af37;
+            border:1px solid #d4af37;
+            padding:10px 20px;
+            border-radius:12px;
+            transition:.3s;
+        }
+
+        .home-btn:hover{
+            background:#d4af37;
+            color:black;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Add Product</h1>
+
+        <form action="/createproduct" method="POST">
+
+            <input type="text" name="productName" placeholder="Product Name">
+
+            <input type="text" name="category" placeholder="Category">
+
+            <input type="text" name="company" placeholder="Company">
+
+            <input type="number" name="price" placeholder="Price">
+
+            <input type="number" name="stock" placeholder="Stock">
+
+            <button>
+                Add Product
+            </button>
+
+        </form>
+
+        <div class="actions">
+
+            <a href="/products" class="home-btn">
+                ← Back To Products
+            </a>
+
+</div>
+
+    </div>
+
+</body>
+
+</html> -->

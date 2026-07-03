@@ -1,0 +1,51 @@
+productName,category,company,price,stock
+Sock,Cotton,Nike,2050,40
+Hoodie,Fabric,Adidas,4000,30
+Belt,Leather,Zara,5000,40
+T-Shirt,Clothing,Puma,1200,60
+Jeans,Denim,Levis,3500,25
+Sneakers,Footwear,Nike,6500,20
+Jacket,Winter Wear,North Face,8500,15
+Watch,Accessories,Fossil,7500,12
+Cap,Fashion,Puma,900,50
+Backpack,Travel,Wildcraft,2800,35
+Shirt,Cotton,Allen Solly,1800,45
+Sweater,Wool,Peter England,3200,18
+Blazer,Formal,Louis Philippe,6500,10
+Wallet,Leather,Fossil,2200,22
+Sunglasses,Accessories,RayBan,5500,16
+Sandals,Footwear,Bata,1800,40
+Formal Shoes,Footwear,Clarks,6200,14
+Sports Shoes,Footwear,Adidas,7200,18
+Track Pants,Sportswear,Nike,2500,28
+Shorts,Casual,Puma,1100,55
+Kurta,Ethnic,Manyavar,2700,20
+Sherwani,Ethnic,Manyavar,12000,5
+Scarf,Winter Wear,H&M,900,35
+Gloves,Winter Wear,Decathlon,800,42
+Beanie,Fashion,Zara,700,38
+Laptop Bag,Bags,American Tourister,3500,25
+Duffel Bag,Bags,Puma,2400,30
+Raincoat,Outdoor,Decathlon,2800,20
+Umbrella,Accessories,John Players,600,70
+Tie,Formal,Van Heusen,750,45
+Suit,Formal,Raymond,15000,8
+Vest,Innerwear,Jockey,650,50
+Boxers,Innerwear,Jockey,500,65
+Pyjamas,Sleepwear,Max,900,40
+Slippers,Footwear,Bata,550,60
+Loafers,Footwear,Hush Puppies,5200,12
+Boots,Footwear,Woodland,7800,10
+Cargo Pants,Casual,Levis,2900,22
+Denim Jacket,Denim,Levis,4200,15
+Polo T-Shirt,Casual,US Polo,2100,30
+Graphic Tee,Casual,H&M,1300,48
+Tank Top,Sportswear,Reebok,900,35
+Yoga Pants,Sportswear,Decathlon,1700,25
+Gym Gloves,Fitness,Adidas,1200,28
+Compression Tee,Fitness,Nike,2400,20
+Leather Jacket,Winter Wear,Zara,9500,7
+Travel Pouch,Travel,Wildcraft,850,40
+Laptop Sleeve,Accessories,HP,1400,30
+Bluetooth Headphones,Electronics,Boat,2500,18
+Smart Watch,Electronics,Noise,3200,20

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Profile</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        .home{
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .card{
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2{
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Students Data Profile</h1>
+
+    <a href="/" class="home">Back to Home</a>
+
+    <% allstudent.forEach((element)=>{ %>
+
+        <div class="card">
+
+            <h2>ID: <%= element._id %></h2>
+            <h2>Name: <%= element.name %></h2>
+            <h2>Age: <%= element.age %></h2>
+            <h2>Course: <%= element.course %></h2>
+
+
+
+
+        <a href="/delete/ <%=element._id%>">Delete</a>
+        <br><br>
+
+        <a href="/edit/ <%=element._id%>">edit</a>
+
+        
+
+        </div>
+
+    <% }) %>
+
+</body>
+</html>

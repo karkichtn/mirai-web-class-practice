@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #050505;
+            padding: 20px;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(212,175,55,.15);
+            filter: blur(150px);
+            top: -200px;
+            left: -100px;
+        }
+
+        .form-box {
+            width: 500px;
+            padding: 40px;
+            border-radius: 25px;
+
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+
+            backdrop-filter: blur(25px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,.08);
+
+            background: rgba(255,255,255,.05);
+
+            color: white;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+
+            border: none;
+            border-radius: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #d4af37,
+                #f5d76e
+            );
+
+            color: black;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+
+            text-decoration: none;
+            color: #d4af37;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="form-box">
+
+        <h1>Edit Product</h1>
+
+        <form action="/update/<%= product._id %>" method="POST">
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="productName"
+                    value="<%= product.productName %>"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="category"
+                    value="<%= product.category %>"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="company"
+                    value="<%= product.company %>"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="number"
+                    name="price"
+                    value="<%= product.price %>"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="number"
+                    name="stock"
+                    value="<%= product.stock %>"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Update Product
+            </button>
+
+        </form>
+
+        <a href="/" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=|, initial-scale=1.0">
+    <title>Edit Product</title>
+</head>
+<body>
+    <h1>Edit Product</h1>
+
+    <form action="/update/<%=product._id %>" method="POST">
+
+        <input
+         type="text" 
+         name="productName" 
+         value="<%= product.productName %>"
+        ><br><br>
+
+
+        <input 
+        type="text"
+        name="category"
+        value="<%= product.category %>"
+        ><br><br>
+
+        <input 
+        type="text"
+        name="company"
+        value="<%= product.company %>"
+        ><br><br>
+
+        <input 
+        type="number"
+        name="price"
+        value="<%= product.price %>"
+        ><br><br>
+
+        <input 
+        type="number"
+        name="stock"
+        value="<%= product.stock %>"
+        ><br><br>
+
+        <button>Update</button>
+
+
+
+    </form>
+    
+</body>
+</html> -->

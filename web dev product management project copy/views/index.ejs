@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Vault</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 40px;
+            background: #050505;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            filter: blur(150px);
+            top: -200px;
+            left: -100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.08);
+            filter: blur(150px);
+            bottom: -200px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 4rem;
+            color: #d4af37;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cfcfcf;
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: #d4af37;
+            padding: 14px 28px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            backdrop-filter: blur(20px);
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .sort {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            color: white;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #a8a8a8;
+        }
+
+        .search-box button {
+            padding: 16px 25px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #d4af37, #f5d76e);
+            color: black;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            position: relative;
+            padding: 25px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(rgba(212, 175, 55, 0.25), transparent);
+            top: -80px;
+            right: -80px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            margin: 10px 0;
+            color: #e8e8e8;
+        }
+
+        .info span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .actions {
+            margin-top: 25px;
+        }
+
+        .edit,
+        .delete {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .edit {
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .delete {
+            color: #ff6464;
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            background: rgba(255, 0, 0, 0.08);
+            margin-left: 10px;
+        }
+
+        .edit:hover,
+        .delete:hover {
+            opacity: 0.8;
+        }
+
+        .empty {
+            text-align: center;
+            color: #bdbdbd;
+            margin-top: 50px;
+            font-size: 1.2rem;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>PRODUCT VAULT</h1>
+
+        <p class="subtitle">
+            LUXURY PRODUCT MANAGEMENT DASHBOARD
+        </p>
+
+        <div class="top">
+
+            <a href="/add" class="btn">
+                ➕ Add Product
+            </a>
+
+            <!-- <a href="/sort" class="sort">
+                Sort By Price
+            </a> -->
+
+            <a href="/sort" class="btn">Price ↑</a>
+
+            <a href="/sort-desc" class="btn">Price ↓</a>
+
+            <a href="/" class="btn">Reset</a>
+
+
+
+
+
+
+
+        </div>
+
+        <form action="/search" class="search-box">
+
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Search products..."
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+            <a href="/" class="btn">
+                Reset Search
+            </a>
+
+        </form>
+
+        <% if(products.length> 0) { %>
+
+            <div class="cards">
+
+                <% products.forEach(product => { %>
+
+                    <div class="card">
+
+                        <h3 class="product-title">
+                            <%= product.productName %>
+                        </h3>
+
+                        <p class="info">
+                            <span>Category:</span>
+                            <%= product.category %>
+                        </p>
+
+                        <p class="info">
+                            <span>Company:</span>
+                            <%= product.company %>
+                        </p>
+
+                        <p class="info">
+                            <span>Price:</span>
+                            ₹<%= product.price %>
+                        </p>
+
+                        <p class="info">
+                            <span>Stock:</span>
+                            <%= product.stock %>
+                        </p>
+
+                        <div class="actions">
+
+                            <a href="/edit/<%= product._id %>" class="edit">
+                                Edit
+                            </a>
+
+                            <a href="/delete/<%= product._id %>" class="delete">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <p class="empty">
+                No Products Found
+            </p>
+
+        <% } %>
+
+    </div>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+</head>
+<body>
+
+    <h1>Product Management System</h1>
+
+    <a href="/add">Add Product</a>
+
+    <br><br>
+
+    <form action="/search">
+
+        <input
+         type="text"
+         name="keyword"
+         placeholder="search Product"
+        >
+
+
+        <button>Search</button>
+
+
+    </form>
+
+    <br>
+
+    <a href="/sort">Sort By Price</a>
+
+    <hr>
+
+    <% products.forEach(product => { %>
+
+        <h3><%= product.productName %></h3>
+
+        <p>Category : <%= product.category %></p>
+
+        <p>Company : <%= product.company %></p>
+
+        <p>Price : <%= product.price %></p>
+
+        <p>Stock : <%= product.stock %></p>
+
+        <a href="/edit/<%= product._id %>">Edit</a>
+
+        <a href="/delete/<%= product._id %>">Delete</a>
+
+        <hr>
+    
+
+    <% }) %>
+
+    
+</body>
+</html> -->
